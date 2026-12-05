@@ -177,7 +177,7 @@ This repository also keeps:
 
 ## Staying close to Lauren's pstack
 
-This fork is version 1.22.0-fel.1. It follows [open-pstack 1.22.0](https://github.com/ericlitman/open-pstack). Open-pstack tracks pstack 0.15.50 at Cursor commit [`43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9`](https://github.com/cursor/plugins/commit/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9).
+This fork is version 1.22.0-fel.2. It follows [open-pstack 1.22.0](https://github.com/ericlitman/open-pstack). Open-pstack tracks pstack 0.15.50 at Cursor commit [`43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9`](https://github.com/cursor/plugins/commit/43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9).
 
 The two projects have separate version numbers. The pstack version identifies Lauren's upstream content. The Open Pstack version identifies the Claude Code and Codex package built from it.
 

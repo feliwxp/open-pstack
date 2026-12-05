@@ -1,5 +1,9 @@
 # CHANGES — applied substitutions
 
+## 1.22.0-fel.2 follows open-pstack 1.22.0
+
+An agy lane now keeps `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` from the parent's environment. The runner's allowlist dropped it, so a Gemini seat signed in from Antigravity's token file went to the keychain instead: a keychain prompt on the owner's screen, or a failed sign-in on a host with no login keychain. No other change.
+
 ## 1.22.0-fel.1 follows open-pstack 1.22.0
 
 The fork merges open-pstack 1.22.0 at `30383d5d`, which tracks Cursor pstack 0.15.50. It registers Gemini 4 Neon on Antigravity as `agy:gemini-4-neon`, with efforts `low` to `xhigh`, so the owner's Stack 18 panels resolve. It also brings GPT-6.2 Sol and Astra, GPT-6.1 Terra, Muse Wonder Full 1.0, nine role defaults in place of fifteen, `/reframe`, the Lean proof check in `/statechart`, and deeper T3 Code support.

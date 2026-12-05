@@ -73,6 +73,15 @@ describe("agy launch", () => {
   });
 });
 
+describe("agy environment", () => {
+  it("passes the file-token switch, so a lane signs in from Antigravity's token file and never opens the keychain", () => {
+    const policy = agy.environment(lane().access, "/tmp/receipt.json.provider");
+    if (policy.kind !== "allowlist") throw new Error("expected an allowlist");
+    expect(policy.names).toContain("AGY_CLI_FORCE_FILE_TOKEN_STORAGE");
+    expect(policy.names.filter((name) => name.startsWith("AGY_"))).toEqual(["AGY_CLI_FORCE_FILE_TOKEN_STORAGE"]);
+  });
+});
+
 describe("agy preflight", () => {
   it("passes only when the lane's variant ID is a listed model, with fixed evidence", () => {
     for (const effort of ["low", "medium", "high"] as const) {
