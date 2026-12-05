@@ -111,8 +111,14 @@ export type EnvPolicy =
   }
   | { readonly kind: "inherit"; readonly dropPrefixes: readonly string[] };
 
+export interface LaunchHostConfig {
+  readonly environmentDefaults: Readonly<Record<string, string>>;
+  readonly settings: Readonly<Record<string, string>>;
+}
+
 export interface LaunchFacts {
   readonly sharedGitDir: string | null;
+  readonly hostConfig?: LaunchHostConfig;
   readonly providerSidecar: {
     readonly directory: string;
     readonly output: string | null;
@@ -146,6 +152,7 @@ export interface ProviderAdapter {
     watchStdout?(): (line: string) => StreamFailure | null;
     needsSharedGitDir(access: Access): boolean;
     argv(lane: Lane, facts: LaunchFacts): readonly string[];
+    receiptArgv?(argv: readonly string[]): readonly string[];
   };
   parse(run: ModelRun, lane: Lane): ParseResult;
   readonly proof: {
@@ -153,6 +160,8 @@ export interface ProviderAdapter {
     matches(lane: Lane, reported: string): boolean;
   };
   environment(access: Access, sidecarDir: string | null): EnvPolicy;
+  /** Read host settings once per launch. Inherited and policy-set variables override the defaults. */
+  hostConfig?(source: NodeJS.ProcessEnv): LaunchHostConfig;
   readonly docs: {
     readonly name: string;
     readonly hostPrerequisites: readonly string[];
