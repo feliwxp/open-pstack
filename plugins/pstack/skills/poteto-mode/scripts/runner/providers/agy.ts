@@ -124,8 +124,9 @@ export const agy = adapter({
   },
   parse: (run) => parse(run),
   proof: { report: "absent", matches: () => false },
-  // The login is in the keychain, found through HOME. GEMINI_API_KEY did not authenticate and is not passed.
-  environment: () => ({ kind: "allowlist", names: BASE_ALLOWLIST, prefixes: BASE_PREFIXES }),
+  // The login is in the keychain, found through HOME, unless AGY_CLI_FORCE_FILE_TOKEN_STORAGE moves it to a token file;
+  // dropping that switch sends a file-token login to the keychain. GEMINI_API_KEY did not authenticate and is not passed.
+  environment: () => ({ kind: "allowlist", names: [...BASE_ALLOWLIST, "AGY_CLI_FORCE_FILE_TOKEN_STORAGE"], prefixes: BASE_PREFIXES }),
   docs: {
     name: "Antigravity CLI (`agy`)",
     hostPrerequisites: [],

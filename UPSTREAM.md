@@ -10,7 +10,7 @@ This fork follows [ericlitman/open-pstack](https://github.com/ericlitman/open-ps
 | Branch | `main` |
 | open-pstack commit | `30383d5d8f5ed519fb80950d89485aaf4e782900` |
 | open-pstack release | `1.22.0` |
-| open-pstack version | `1.22.0-fel.1` |
+| open-pstack version | `1.22.0-fel.2` |
 
 The release row names the followed version. The version row names this fork's package version. The commit row is labelled `open-pstack commit` so that it never reads as the Cursor `Commit` row in open-pstack's record below.
 
@@ -24,6 +24,7 @@ The release row names the followed version. The version row names this fork's pa
 - **Release records.** The versioned manifests, README, reference page, changelog, and this file identify the fork release and its retained differences. They keep provenance and the merge procedure visible. Remove them when the fork ends or becomes identical to the followed release.
 - **No open-pstack verifier.** The fork deletes `.claude/skills/verify-open-pstack` and its Codex link at `.agents/skills/verify-open-pstack`. That skill hard-codes `ericlitman/open-pstack`. It comments and sets `live-gate` on pull requests there from the operator's login. `tests/skill-collision-repro.sh` fails when either path returns. During a merge, keep both paths deleted. Remove this difference when the skill takes its repository from the checkout and the fork adopts open-pstack's gate publication workflow.
 - **Sol rolling name.** Per Fel (2026-11-18), the `sol` family's model is the rolling name `sol`, so a sheet entry reads `codex:sol@high`. Codex does not resolve an alias, so the runner does. At lane start it reads `codex debug models` and runs the highest `gpt-<version>-sol` slug that offers the requested effort, comparing versions as numbers. When the listing cannot be read or holds no Sol slug, it runs the pinned `gpt-6.1-sol` and prints a named `sol-fallback` line. The fallback is `gpt-6.1-sol`, the newest Sol slug Codex CLI 0.160.0 lists, because that version runs on the owner's Mac and in the cloud lanes (Fel, 2026-11-18). That named fallback is the owner's explicit exception to the no-fallback rule in `AGENTS.md`. Pinned Sol slugs from `gpt-5.6-sol` to `gpt-6.2-sol` stay kept predecessors and run unchanged. The receipt records the slug that ran in `modelResolution`. The change lives in `registry/contract.ts`, `registry/models.ts`, `registry/render.ts`, `registry/rolling.ts`, `run.ts`, `types.ts`, `providers/codex.ts`, their tests, the Codex 0.160.0 and 0.170.0 listing fixtures, the generated catalog, and the dispatch reference. Remove this difference when open-pstack resolves Sol to its newest model.
+- **Antigravity file-token switch.** `providers/agy.ts` and its test add `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` to the agy lane's environment allowlist. Without it, a login kept in Antigravity's token file is sent to the keychain, which opens a keychain prompt or fails on a host with no login keychain (owner's `lanes` user, A266). Remove this difference when open-pstack passes the switch.
 - **Ledger guard.** `scripts/fork-ledger.sh` checks the differing paths against the block below. The fork keeps it to catch accidental ports and stale entries. Remove it when the fork ends or open-pstack provides the same guard.
 
 ```fork-paths
@@ -44,6 +45,8 @@ plugins/pstack/skills/poteto-mode/references/provider-dispatch.md
 plugins/pstack/skills/poteto-mode/scripts/runner/fixtures/codex-0.160.0/
 plugins/pstack/skills/poteto-mode/scripts/runner/fixtures/codex-0.170.0/
 plugins/pstack/skills/poteto-mode/scripts/runner/owner-sheet.test.ts
+plugins/pstack/skills/poteto-mode/scripts/runner/providers/agy.test.ts
+plugins/pstack/skills/poteto-mode/scripts/runner/providers/agy.ts
 plugins/pstack/skills/poteto-mode/scripts/runner/providers/codex.test.ts
 plugins/pstack/skills/poteto-mode/scripts/runner/providers/codex.ts
 plugins/pstack/skills/poteto-mode/scripts/runner/providers/shared.ts
@@ -96,6 +99,10 @@ tests/skill-collision-repro.sh
 - **Fork instructions.** `AGENTS.md` takes open-pstack's Grok and T3 Code harness sentences. It drops open-pstack's verifier, Mergify and release paragraphs, as the fork-instructions entry says.
 - **Sol rolling name.** New fork difference, described in the ledger above. The owner's sheet in `owner-sheet.test.ts` now seats `codex:sol@high` wherever it seated `codex:gpt-6.1-sol@high`.
 - **Operator prompts.** Open-pstack adds `.agents/babysit-pr.md`, `.agents/run-these.md`, `.agents/triage-backlog.md` and `.github/workflows/unfret-threads.yml`. They describe open-pstack's own live gate, Mergify queue and Unfret threads. The fork takes them unchanged, like `.mergify.yml` and `REVIEW.md`. No harness loads the prompts on its own, and the workflow's only job runs for an Unfret review, which the fork does not receive.
+
+## Changed at 1.22.0-fel.2
+
+- **Antigravity file-token switch.** New fork difference, described in the ledger above. An agy lane now keeps `AGY_CLI_FORCE_FILE_TOKEN_STORAGE` from the parent's environment.
 
 ## Changed at 1.22.0-fel.1
 
